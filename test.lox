@@ -1,0 +1,65 @@
+// 基本表达式和变量
+print "Hello, CsLox!";
+
+var x = 10;
+var y = 20;
+print x + y; // 30
+
+// 字符串拼接
+print "Hello" + " " + "World";
+
+// 逻辑运算
+print true and false;
+print true or false;
+print !true;
+
+// 控制流
+for (var i = 0; i < 5; i = i + 1) {
+    print i;
+}
+
+// 函数
+fun fibonacci(n) {
+    if (n <= 1) return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+print fibonacci(10); // 55
+
+// 闭包
+fun makeCounter() {
+    var count = 0;
+    fun increment() {
+        count = count + 1;
+        print count;
+    }
+    return increment;
+}
+
+var counter = makeCounter();
+counter(); // 1
+counter(); // 2
+counter(); // 3
+
+// 类和继承
+class Animal {
+    init(name) {
+        this.name = name;
+    }
+
+    speak() {
+        print this.name + " makes a sound";
+    }
+}
+
+class Dog < Animal {
+    speak() {
+        print this.name + " barks";
+    }
+}
+
+var dog = Dog("Rex");
+dog.speak(); // Rex barks
+
+// 内置函数
+print clock();
